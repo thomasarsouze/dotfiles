@@ -25,6 +25,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
 local repl = require("python_interactive")
 local quarto_dispatch = require("quarto-dispatch")
 
+require("config.folds").setup()
+
 -- autocmd to define so mappings for python
 vim.api.nvim_create_autocmd("FileType", {
   pattern = { "python" },
