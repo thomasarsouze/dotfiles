@@ -15,8 +15,8 @@ vim.keymap.set("t", "<esc>", "<C-\\><C-n>", { desc = "exit terminal" }) -- that 
 vim.keymap.set("n", "<leader>uv", ":source $HOME/.config/nvim/init.lua <CR>", { desc = "Source nvim config" })
 
 -- in visual mode, move selected line down or up
-vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
-vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
+vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", {desc = "Move selection down"})
+vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", {desc = "Move selection up"})
 
 -- Keep cursor centered when scrolling
 vim.keymap.set("n", "<C-d>", "<C-d>zz")
