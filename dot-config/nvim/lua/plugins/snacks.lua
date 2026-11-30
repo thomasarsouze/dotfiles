@@ -11,5 +11,12 @@ return {
         },
       },
     },
+    keys = { -- disable snacks.gh picker keymaps (replaced by octo.nvim)
+      { "<leader>gi", false },
+      { "<leader>gI", false },
+      { "<leader>gp", false },
+      { "<leader>gP", false },
+      { "<leader>gS", false }, -- Git Stash -> replaced by Octo search
+    },
   },
 }
