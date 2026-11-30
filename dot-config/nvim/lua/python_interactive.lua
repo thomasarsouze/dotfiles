@@ -108,7 +108,9 @@ function M.send_selection()
     -- leave visual mode first so the '< and '> marks are committed
     vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Esc>", false, true, true), "nx", false)
     local lines = vim.api.nvim_buf_get_lines(0, vim.fn.line("'<") - 1, vim.fn.line("'>"), false)
-    send(table.concat(lines, "\n") .. "\n")
+    -- Wrap the selection in IPython bracketed-paste markers (<ESC>[200~ ... <ESC>[201~).
+    -- Bracketed paste makes IPython execute the whole selection as a single cell with indentation preserved verbatim
+    send("\027[200~" .. table.concat(lines, "\n") .. "\n\027[201~\n")
   end
 end
 
