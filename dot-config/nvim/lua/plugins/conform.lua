@@ -1,3 +1,5 @@
+-- formatter plugin
+-- Lazyvim registers as main formatter and BufWritePre autocmd calls autoformatting at each saving of the file
 return {
   {
     "stevearc/conform.nvim",
