@@ -24,6 +24,11 @@ powerpoint = [
   { run = 'open -a "Microsoft PowerPoint" "$@"', orphan = true, desc = "PowerPoint" },
 ]
 word = [{ run = 'open -a "Microsoft Word" "$@"', orphan = true, desc = "Word" }]
+archive = [{ run = 'extract "$@"', orphan = true, desc = "Archive" }]
+
+[[open.rules]]
+url = ["*.zip", "*.rar", "*.tar", "*.gz"]
+use = "archive"
 
 [[open.rules]]
 mime = "application/pdf"
