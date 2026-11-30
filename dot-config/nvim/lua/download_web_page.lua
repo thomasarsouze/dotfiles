@@ -1,8 +1,4 @@
-local notes_dir = "~/test_notes/"
-
-local function sanitize_filename(str)
-  return str:gsub("https?://", ""):gsub("[^a-zA-Z0-9-_]", "_"):sub(1, 80)
-end
+local notes_dir = "/Users/arsouze/test_notes/"
 
 local function download_webpage(url)
   if not url or url == "" then
@@ -10,53 +6,33 @@ local function download_webpage(url)
     return
   end
 
-  -- Run the shell command
-  local title_cmd = "curl --no-progress-meter " .. vim.fn.shellescape(url) .. " | grep -i '<title>'"
-  local title = vim.fn.system(title_cmd):gsub("<.->", ""):gsub("\n", "")
+  local convert = vim.fn.expand("convert_html")
 
-  local cmd = "curl --no-progress-meter " .. vim.fn.shellescape(url) .. " | html2markdown"
+  local cmd = vim.fn.shellescape(convert) .. " " .. vim.fn.shellescape(url) .. " -o " .. vim.fn.shellescape(notes_dir)
   local output = vim.fn.systemlist(cmd)
 
   if vim.v.shell_error ~= 0 then
     print("Shell error: " .. vim.v.shell_error)
     print(vim.inspect(output))
-    print("Error fetching page")
     return
   end
 
-  -- Generate filename
-  local base = title ~= "" and title or url
-  local filename = sanitize_filename(base) .. ".md"
-  local filepath = vim.fn.expand(notes_dir .. "/" .. filename)
+  local filepath = nil
+  for _, line in ipairs(output) do
+    local path = line:match("Markdown généré : (.+)")
+    if path then
+      filepath = vim.fn.expand(path)
+      break
+    end
+  end
 
-  -- Metadata
-  local now = os.date("%Y-%m-%d %H:%M:%S")
+  if not filepath then
+    print("Could not locate generated markdown file")
+    print(vim.inspect(output))
+    return
+  end
 
-  local metadata = {
-    "---",
-    "url: " .. url,
-    "title: " .. (title ~= "" and title or "Unknown"),
-    "downloaded: " .. now,
-    "tags: [web, article]",
-    "author: ",
-    "published: ",
-    "---",
-    "",
-  }
-
-  -- Create new buffer
-  vim.cmd("enew")
-  local buf = vim.api.nvim_get_current_buf()
-
-  -- Insert content
-  vim.api.nvim_buf_set_lines(buf, 0, -1, false, vim.list_extend(metadata, output))
-
-  -- Set filetype
-  vim.bo[buf].filetype = "markdown"
-
-  -- Save file
-  vim.cmd("write " .. filepath)
-
+  vim.cmd("edit " .. vim.fn.fnameescape(filepath))
   print("Saved to " .. filepath)
 end
 

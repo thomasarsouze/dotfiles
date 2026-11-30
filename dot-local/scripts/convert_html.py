@@ -100,14 +100,19 @@ def convert_url(url: str, output_dir: Path):
     # Conversion
     result = converter.convert(url)
 
-    # Export Markdown
-    markdown = result.document.export_to_markdown(
+    # Export Markdown + images (REFERENCED)
+    result.document.save_as_markdown(
+        output_file,
         image_mode=ImageRefMode.REFERENCED,
+        artifacts_dir=Path(f"{output_file.stem}_artifacts"),
     )
 
-    with open(str(output_file), "w", encoding="utf-8") as f:
+    with open(output_file, "r", encoding="utf-8") as f:
+        content = f.read()
+
+    with open(output_file, "w", encoding="utf-8") as f:
         f.write(frontmatter)
-        f.write(markdown)
+        f.write(content)
 
     print(f"Markdown généré : {output_file}")
 
