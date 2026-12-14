@@ -22,7 +22,7 @@ return {
                 url = "https://albert.api.etalab.gouv.fr/v1",
                 chat_url = "/chat/completions",
                 models_endpoint = "/models",
-                api_key = "ALBERT_API_KEY",
+                api_key = "cmd:gpg --quiet --batch --yes --decrypt $HOME/.secrets.gpg | sed -n 's/^export ALBERT_API_KEY=//p'",
               },
               schema = {
                 model = { default = "deepseek-v4-flash-0731" },
