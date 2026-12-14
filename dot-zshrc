@@ -132,6 +132,8 @@ bindkey -s ^f "tmux-sessionizer\n"
 
 export PATH="$PATH:$HOME/.local/scripts"
 
+# Fonts
+export MAGICK_FONT_PATH="/System/Library/Fonts/"
 
 # carapace-bin
 export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense' # optional
