@@ -68,6 +68,7 @@ exposed = { pandoc = "pandoc", pandoc-lua = "pandoc-lua", pandoc-server = "pando
 [envs.pyflowchart]
 channels = ["conda-forge"]
 dependencies = { pyflowchart = "*" }
+exposed = { pyflowchart = "pyflowchart" }
 
 [envs.lazygit]
 channels = ["conda-forge"]
@@ -113,3 +114,13 @@ exposed = { complexipy = "complexipy" }
 channels = ["conda-forge"]
 dependencies = { docling = "*" }
 exposed = { docling = "docling" }
+
+[envs.chafa]
+channels = ["conda-forge"]
+dependencies = { chafa = "*" }
+exposed = { chafa = "chafa" }
+
+[envs.timg]
+channels = ["conda-forge"]
+dependencies = { timg = "*" }
+exposed = { timg = "timg" }
